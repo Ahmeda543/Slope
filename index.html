@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slope & Intercept Visualizer</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .container { max-width: 500px; margin: auto; }
+        label, input { display: block; margin-bottom: 10px; }
+        canvas { margin-top: 30px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Slope & Intercept Visualizer</h2>
+        <label for="slope">Slope (m):</label>
+        <input type="number" id="slope" value="1" step="any">
+        <label for="intercept">Intercept (b):</label>
+        <input type="number" id="intercept" value="0" step="any">
+        <button onclick="plotLine()">Plot Line</button>
+        <canvas id="lineChart" width="400" height="400"></canvas>
+    </div>
+    <script>
+        let chart;
+        function plotLine() {
+            const m = parseFloat(document.getElementById('slope').value);
+            const b = parseFloat(document.getElementById('intercept').value);
+            const xValues = [];
+            const yValues = [];
+            for (let x = -10; x <= 10; x += 0.5) {
+                xValues.push(x);
+                yValues.push(m * x + b);
+            }
+            const ctx = document.getElementById('lineChart').getContext('2d');
+            if (chart) chart.destroy();
+            chart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: xValues,
+                    datasets: [{
+                        label: `y = ${m}x + ${b}`,
+                        data: yValues,
+                        borderColor: 'blue',
+                        fill: false,
+                        pointRadius: 0
+                    }]
+                },
+                options: {
+                    scales: {
+                        x: { title: { display: true, text: 'x' } },
+                        y: { title: { display: true, text: 'y' } }
+                    }
+                }
+            });
+        }
+        window.onload = plotLine;
+    </script>
+</body>
+</html>
